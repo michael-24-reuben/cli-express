@@ -1,0 +1,34 @@
+import { CliCommandModule, CliCommandRegistrant } from "../command/CliCommand";
+import { CliResponseResult } from "../request/CliResponse";
+import { AnyCliRoute, CliExecuteOptions, CliRegisterOptions, CliRouteMatch } from "./cli-records.js";
+import { CliRoute } from "./CliRoute";
+import { CliRouterListener } from "./CliRouterListener.js";
+import { CliRouteInput, CliRouteSummary } from "./route-types";
+export declare class CliRouter {
+    private readonly options?;
+    private readonly registry;
+    private readonly listeners;
+    private readonly pathPrefixStack;
+    constructor(options?: CliRegisterOptions | undefined);
+    register(pathPrefix: string, module: CliCommandModule | CliCommandRegistrant): this;
+    command<Params = unknown, ReqBody = unknown, Query = unknown, ResBody = unknown>(path: string, definition: CliRouteInput<Params, ReqBody, Query, ResBody>): CliRoute<Params, ReqBody, Query, ResBody>;
+    onCompletion(listener: CliRouterListener): this;
+    offCompletion(listener: CliRouterListener): this;
+    list(): CliRouteSummary[];
+    describe(id: string): CliRouteSummary | undefined;
+    schema(): CliRouteSummary[];
+    match(input: string | string[]): CliRouteMatch | undefined;
+    execute<ResBody = unknown, ReqBody = unknown, Query = Record<string, unknown>>(input: string | string[], options?: CliExecuteOptions<ReqBody, Query>): Promise<CliResponseResult<ResBody>>;
+    getAll(): AnyCliRoute[];
+    getById(id: string): AnyCliRoute | undefined;
+    getStats(id: string): import("./CliRouteRegistry.js").CliRouteRuntimeStats | undefined;
+    private matchExactId;
+    private matchPath;
+    private resolveBlockedReason;
+    private resolveAccessDenied;
+    private completeExecution;
+    private notifyListeners;
+    private runMiddlewares;
+    private withPathPrefix;
+    private applyCurrentPathPrefix;
+}

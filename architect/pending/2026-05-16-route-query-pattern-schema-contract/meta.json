@@ -1,0 +1,36 @@
+{
+  "id": "2026-05-16-route-query-pattern-schema-contract",
+  "title": "Route Query Pattern Schema Contract",
+  "status": "pending",
+  "createdAt": "2026-05-16T19:02:16-04:00",
+  "activatedAt": null,
+  "resolvedAt": null,
+  "archivedAt": null,
+  "updatedAt": "2026-05-16T19:02:16-04:00",
+  "tags": [
+    "cli",
+    "router",
+    "schema",
+    "route-matching",
+    "query",
+    "params",
+    "design",
+    "prd",
+    "future"
+  ],
+  "related": [
+    "2026-05-15-cli-router-express-style-contract",
+    "2026-05-16-cli-router-tracked-flow-redesign"
+  ],
+  "origin": {
+    "source": "chat",
+    "summary": "User wants a pending architect entry for a route schema where query entries can be objects that bind a query key to the path pattern or substring that produced it, while keeping route paths starting with /:param as a possible alternative."
+  },
+  "events": [
+    {
+      "at": "2026-05-16T19:02:16-04:00",
+      "type": "CREATED",
+      "note": "Created pending schema-contract record for path-derived query entries and /:param alternatives."
+    }
+  ]
+}

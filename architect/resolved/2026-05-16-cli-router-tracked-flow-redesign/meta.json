@@ -1,0 +1,51 @@
+{
+  "id": "2026-05-16-cli-router-tracked-flow-redesign",
+  "title": "CLI Router Tracked Flow Redesign",
+  "status": "resolved",
+  "createdAt": "2026-05-16T12:03:02-04:00",
+  "activatedAt": "2026-05-16T12:40:21-04:00",
+  "resolvedAt": "2026-05-16T13:09:11-04:00",
+  "archivedAt": null,
+  "updatedAt": "2026-05-16T13:09:11-04:00",
+  "tags": [
+    "cli",
+    "router",
+    "tracked-router",
+    "typescript",
+    "design",
+    "prd",
+    "middleware",
+    "route-matching",
+    "registry",
+    "resolved"
+  ],
+  "related": [
+    "2026-05-15-cli-router-express-style-contract"
+  ],
+  "origin": {
+    "source": "chat",
+    "summary": "User wants CliRouter redesigned around the more advanced TrackedRouter flow, including a new colon-segment grammar where command head segments can behave like query selectors and segments from the first slash-colon boundary onward become typed params."
+  },
+  "events": [
+    {
+      "at": "2026-05-16T12:03:02-04:00",
+      "type": "CREATED",
+      "note": "Created pending redesign record for the next CliRouter mechanism."
+    },
+    {
+      "at": "2026-05-16T12:40:21-04:00",
+      "type": "MOVED_TO_ACTIVE",
+      "note": "Started implementation of the tracked-flow CliRouter redesign."
+    },
+    {
+      "at": "2026-05-16T12:48:34-04:00",
+      "type": "UPDATED",
+      "note": "Implemented the first redesign slice: registry-backed route storage, compiled pattern matching, command query capture, grouped options, availability normalization, and tests."
+    },
+    {
+      "at": "2026-05-16T13:09:11-04:00",
+      "type": "RESOLVED",
+      "note": "Finished runtime access enforcement, listener completion callbacks, structured failure handling, broader tests, and final verification."
+    }
+  ]
+}
