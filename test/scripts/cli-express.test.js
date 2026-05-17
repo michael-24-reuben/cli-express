@@ -55,6 +55,87 @@ test("command-head colon segments become query.command and grouped captures use 
     assert.equal(result.data.query.command, "create");
 });
 
+test("router.schema emits mixed query entries with path-bound patterns", () => {
+    const router = createDefaultRouter();
+    const schema = router.schema();
+    const route = schema.routes.find((entry) => entry.id === "project.create");
+
+    assert.ok(route);
+    assert.equal(route.path, "project:create/:generator/:(option1|option2|dry-run)+");
+    assert.deepEqual(route.params, ["generator", "options"]);
+    assert.deepEqual(route.query, [
+        {
+            query: "command",
+            pattern: "project",
+        },
+        {
+            query: "name",
+            pattern: ":create",
+        },
+        "language",
+        "packageManager",
+        "dryRun",
+    ]);
+    assert.deepEqual(route.responses, ["ProjectCreateResult"]);
+    assert.deepEqual(route.errors, ["CLI_ROUTE_NOT_FOUND", "UNKNOWN_GENERATOR"]);
+});
+
+test("router.schema preserves plain string query entries", () => {
+    const router = createCliRouter();
+
+    router.command("search/:scope", {
+        meta: {
+            id: "test.schema-plain-query",
+            path: "search/:scope",
+            schema: {
+                query: ["term", "limit"],
+            },
+        },
+        handler: (_req, res) => res.ok({matched: true}),
+    });
+
+    const route = router.schema().routes.find((entry) => entry.id === "test.schema-plain-query");
+
+    assert.ok(route);
+    assert.deepEqual(route.params, ["scope"]);
+    assert.deepEqual(route.query, ["term", "limit"]);
+});
+
+test("leading slash params stay params instead of command-head query bindings", async () => {
+    const router = createCliRouter();
+
+    router.command("/:command/:name/:generator/:(option1|option2|dry-run)+", {
+        meta: {
+            id: "test.leading-param-route",
+            path: "/:command/:name/:generator/:(option1|option2|dry-run)+",
+            schema: {
+                query: ["language", "packageManager", "dryRun"],
+            },
+        },
+        handler: (req, res) => res.ok({
+            params: req.params,
+            query: req.query,
+        }),
+    });
+
+    const result = await router.execute("project create vite option1 --language ts");
+    const route = router.schema().routes.find((entry) => entry.id === "test.leading-param-route");
+
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.data.params, {
+        command: "project",
+        name: "create",
+        generator: "vite",
+        options: ["option1"],
+    });
+    assert.deepEqual(result.data.query, {
+        language: "ts",
+    });
+    assert.ok(route);
+    assert.deepEqual(route.params, ["command", "name", "generator", "options"]);
+    assert.deepEqual(route.query, ["language", "packageManager", "dryRun"]);
+});
+
 test("explicit grouped option unions reject unknown segments", async () => {
     const router = createCliRouter();
 

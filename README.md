@@ -115,6 +115,55 @@ router.schema();
 router.getStats("project.create");
 ```
 
+`router.schema()` returns a JSON-serializable route document. Query entries can stay as strings for ordinary flags, or use `{ query, pattern }` when the query value is intentionally bound to a route-pattern substring:
+
+```json
+{
+  "routes": [
+    {
+      "id": "project.create",
+      "path": "project:create/:generator/:(option1|option2|dry-run)+",
+      "params": ["generator", "options"],
+      "query": [
+        {
+          "query": "command",
+          "pattern": "project"
+        },
+        {
+          "query": "name",
+          "pattern": ":create"
+        },
+        "language",
+        "packageManager",
+        "dryRun"
+      ],
+      "access": "public",
+      "responses": ["ProjectCreateResult"],
+      "errors": ["CLI_ROUTE_NOT_FOUND", "UNKNOWN_GENERATOR"]
+    }
+  ]
+}
+```
+
+Use a leading slash when the same command tokens should be modeled as route params instead of path-bound query selectors:
+
+```ts
+router.command("/:command/:name/:generator/:(option1|option2|dry-run)+", {
+  meta: {
+    id: "project.create.params",
+    path: "/:command/:name/:generator/:(option1|option2|dry-run)+",
+    schema: {
+      query: ["language", "packageManager", "dryRun"]
+    }
+  },
+  handler: async (req, res) => res.ok({
+    command: req.params.command,
+    name: req.params.name,
+    generator: req.params.generator
+  })
+});
+```
+
 ## CLI argv execution
 
 ```ts

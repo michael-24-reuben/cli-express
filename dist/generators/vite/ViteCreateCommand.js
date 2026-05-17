@@ -42,6 +42,23 @@ exports.ViteCreateCommand = {
                     body: "ProjectCreateBody",
                     response: "ProjectCreateResult",
                 },
+                schema: {
+                    query: [
+                        {
+                            query: "command",
+                            pattern: "project",
+                        },
+                        {
+                            query: "name",
+                            pattern: ":create",
+                        },
+                        "language",
+                        "packageManager",
+                        "dryRun",
+                    ],
+                    responses: ["ProjectCreateResult"],
+                    errors: ["CLI_ROUTE_NOT_FOUND", "UNKNOWN_GENERATOR"],
+                },
                 tracking: {
                     trackRequests: true,
                     trackLatency: true,

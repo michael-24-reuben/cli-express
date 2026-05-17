@@ -62,7 +62,9 @@ class CliRouter {
         return this.registry.getById(id)?.summary();
     }
     schema() {
-        return this.list();
+        return {
+            routes: this.registry.getAll().map((route) => route.schema()),
+        };
     }
     match(input) {
         const argv = (0, helper_js_1.normalizeInput)(input);

@@ -50,6 +50,21 @@ export type CliTypeShape = {
     response?: string;
 };
 
+export type CliRouteSchemaQueryBinding = {
+    query: string;
+    pattern: string;
+};
+
+export type CliRouteSchemaQueryEntry = string | CliRouteSchemaQueryBinding;
+
+export type CliRouteSchemaMeta = {
+    params?: readonly string[];
+    query?: readonly CliRouteSchemaQueryEntry[];
+    body?: string | readonly string[];
+    responses?: readonly string[];
+    errors?: readonly string[];
+};
+
 export type CliRouteMeta<Params = unknown, ReqBody = unknown, Query = unknown> = {
     id: CliRouteId;
     method: CliRouteMethod;
@@ -69,6 +84,7 @@ export type CliRouteMeta<Params = unknown, ReqBody = unknown, Query = unknown> =
         trackErrors?: boolean;
     };
     notes?: string[];
+    schema?: CliRouteSchemaMeta;
 };
 
 export type CliRouteHandler<Params = unknown, ReqBody = unknown, Query = unknown, ResBody = unknown> = (
@@ -92,4 +108,21 @@ export type CliRouteSummary<Params = unknown, ReqBody = unknown, Query = unknown
     path: string;
     aliases: string[];
     meta: CliRouteMeta<Params, ReqBody, Query>;
+};
+
+export type CliRouteSchemaRoute<Params = unknown, ReqBody = unknown, Query = unknown> = {
+    id: string;
+    path: string;
+    aliases: string[];
+    params: string[];
+    query: CliRouteSchemaQueryEntry[];
+    access: CliAccessMode;
+    middlewares: string[];
+    responses: string[];
+    errors: string[];
+    meta: CliRouteMeta<Params, ReqBody, Query>;
+};
+
+export type CliRouterSchema = {
+    routes: CliRouteSchemaRoute[];
 };

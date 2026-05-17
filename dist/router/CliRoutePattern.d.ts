@@ -26,7 +26,13 @@ export type CliCompiledPattern = {
     paramTail: TailToken[];
     match(tokens: string[]): CliPatternMatch | undefined;
 };
+export type CliRoutePatternDescription = {
+    source: string;
+    commandHead: string[];
+    params: string[];
+};
 export declare function compileCliRoutePattern(pattern: string): CliCompiledPattern;
 export declare function matchCliPattern(pattern: string, commandTokens: string[]): CliPatternMatch | undefined;
+export declare function describeCliRoutePattern(pattern: string): CliRoutePatternDescription;
 export declare function tokenizeCommandArgs(args: string[]): string[];
 export {};

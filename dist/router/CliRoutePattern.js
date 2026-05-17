@@ -2,10 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.compileCliRoutePattern = compileCliRoutePattern;
 exports.matchCliPattern = matchCliPattern;
+exports.describeCliRoutePattern = describeCliRoutePattern;
 exports.tokenizeCommandArgs = tokenizeCommandArgs;
 function compileCliRoutePattern(pattern) {
     const patternTokens = tokenizePattern(pattern);
-    const tailStart = findTailStart(patternTokens);
+    const tailStart = findTailStart(patternTokens, pattern);
     const commandHead = tailStart < 0 ? patternTokens : patternTokens.slice(0, tailStart);
     const paramTail = (tailStart < 0 ? [] : patternTokens.slice(tailStart)).map(parseTailToken);
     return {
@@ -19,6 +20,14 @@ function compileCliRoutePattern(pattern) {
 }
 function matchCliPattern(pattern, commandTokens) {
     return compileCliRoutePattern(pattern).match(commandTokens);
+}
+function describeCliRoutePattern(pattern) {
+    const compiled = compileCliRoutePattern(pattern);
+    return {
+        source: compiled.source,
+        commandHead: [...compiled.commandHead],
+        params: unique(compiled.paramTail.flatMap((token) => token.kind === "literal" ? [] : [token.name])),
+    };
 }
 function matchCompiledPattern(commandHead, paramTail, commandTokens) {
     const params = {};
@@ -74,7 +83,10 @@ function tokenizeCommandArgs(args) {
 function tokenizePattern(pattern) {
     return pattern.split(/[\/\s]+/).filter(Boolean);
 }
-function findTailStart(tokens) {
+function findTailStart(tokens, pattern) {
+    if (/^\/+:[^/\s]+/.test(pattern.trim())) {
+        return 0;
+    }
     return tokens.findIndex((token, index) => index > 0 && token.startsWith(":"));
 }
 function parseTailToken(token) {
@@ -183,4 +195,7 @@ function captureGroup(token, commandTokens, cursor) {
         value: captures,
         cursor: nextCursor,
     };
+}
+function unique(values) {
+    return Array.from(new Set(values));
 }

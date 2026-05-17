@@ -29,9 +29,15 @@ export type CliCompiledPattern = {
     match(tokens: string[]): CliPatternMatch | undefined;
 };
 
+export type CliRoutePatternDescription = {
+    source: string;
+    commandHead: string[];
+    params: string[];
+};
+
 export function compileCliRoutePattern(pattern: string): CliCompiledPattern {
     const patternTokens = tokenizePattern(pattern);
-    const tailStart = findTailStart(patternTokens);
+    const tailStart = findTailStart(patternTokens, pattern);
     const commandHead = tailStart < 0 ? patternTokens : patternTokens.slice(0, tailStart);
     const paramTail = (tailStart < 0 ? [] : patternTokens.slice(tailStart)).map(parseTailToken);
 
@@ -47,6 +53,16 @@ export function compileCliRoutePattern(pattern: string): CliCompiledPattern {
 
 export function matchCliPattern(pattern: string, commandTokens: string[]): CliPatternMatch | undefined {
     return compileCliRoutePattern(pattern).match(commandTokens);
+}
+
+export function describeCliRoutePattern(pattern: string): CliRoutePatternDescription {
+    const compiled = compileCliRoutePattern(pattern);
+
+    return {
+        source: compiled.source,
+        commandHead: [...compiled.commandHead],
+        params: unique(compiled.paramTail.flatMap((token) => token.kind === "literal" ? [] : [token.name])),
+    };
 }
 
 function matchCompiledPattern(
@@ -120,7 +136,11 @@ function tokenizePattern(pattern: string): string[] {
     return pattern.split(/[\/\s]+/).filter(Boolean);
 }
 
-function findTailStart(tokens: string[]): number {
+function findTailStart(tokens: string[], pattern: string): number {
+    if (/^\/+:[^/\s]+/.test(pattern.trim())) {
+        return 0;
+    }
+
     return tokens.findIndex((token, index) => index > 0 && token.startsWith(":"));
 }
 
@@ -268,4 +288,8 @@ function captureGroup(
         value: captures,
         cursor: nextCursor,
     };
+}
+
+function unique(values: string[]): string[] {
+    return Array.from(new Set(values));
 }

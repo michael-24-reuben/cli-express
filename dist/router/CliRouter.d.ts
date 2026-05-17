@@ -3,7 +3,7 @@ import { CliResponseResult } from "../request/CliResponse";
 import { AnyCliRoute, CliExecuteOptions, CliRegisterOptions, CliRouteMatch } from "./cli-records.js";
 import { CliRoute } from "./CliRoute";
 import { CliRouterListener } from "./CliRouterListener.js";
-import { CliRouteInput, CliRouteSummary } from "./route-types";
+import { CliRouteInput, CliRouterSchema, CliRouteSummary } from "./route-types";
 export declare class CliRouter {
     private readonly options?;
     private readonly registry;
@@ -16,7 +16,7 @@ export declare class CliRouter {
     offCompletion(listener: CliRouterListener): this;
     list(): CliRouteSummary[];
     describe(id: string): CliRouteSummary | undefined;
-    schema(): CliRouteSummary[];
+    schema(): CliRouterSchema;
     match(input: string | string[]): CliRouteMatch | undefined;
     execute<ResBody = unknown, ReqBody = unknown, Query = Record<string, unknown>>(input: string | string[], options?: CliExecuteOptions<ReqBody, Query>): Promise<CliResponseResult<ResBody>>;
     getAll(): AnyCliRoute[];

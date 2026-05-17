@@ -1,12 +1,12 @@
 {
   "id": "2026-05-16-route-query-pattern-schema-contract",
   "title": "Route Query Pattern Schema Contract",
-  "status": "pending",
+  "status": "resolved",
   "createdAt": "2026-05-16T19:02:16-04:00",
-  "activatedAt": null,
-  "resolvedAt": null,
+  "activatedAt": "2026-05-16T21:52:33-04:00",
+  "resolvedAt": "2026-05-16T21:52:33-04:00",
   "archivedAt": null,
-  "updatedAt": "2026-05-16T19:02:16-04:00",
+  "updatedAt": "2026-05-16T21:52:33-04:00",
   "tags": [
     "cli",
     "router",
@@ -16,7 +16,8 @@
     "params",
     "design",
     "prd",
-    "future"
+    "implemented",
+    "verified"
   ],
   "related": [
     "2026-05-15-cli-router-express-style-contract",
@@ -31,6 +32,16 @@
       "at": "2026-05-16T19:02:16-04:00",
       "type": "CREATED",
       "note": "Created pending schema-contract record for path-derived query entries and /:param alternatives."
+    },
+    {
+      "at": "2026-05-16T21:52:33-04:00",
+      "type": "MOVED_TO_ACTIVE",
+      "note": "Implementation began on main after creating and pushing the requested GitHub backup branch."
+    },
+    {
+      "at": "2026-05-16T21:52:33-04:00",
+      "type": "RESOLVED",
+      "note": "Implemented schema query bindings, router.schema route documents, leading /:param behavior, docs, and focused tests."
     }
   ]
 }

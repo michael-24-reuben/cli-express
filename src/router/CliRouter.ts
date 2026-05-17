@@ -13,7 +13,7 @@ import {
     normalizeInput, normalizePathPrefix, parseCliArgs, resolveBody,
     trace, withDuration
 } from "./helper.js";
-import {CliRouteInput, CliRouteSummary} from "./route-types";
+import {CliRouteInput, CliRouterSchema, CliRouteSummary} from "./route-types";
 
 export class CliRouter {
     private readonly registry = new CliRouteRegistry();
@@ -85,8 +85,10 @@ export class CliRouter {
         return this.registry.getById(id)?.summary();
     }
 
-    schema(): CliRouteSummary[] {
-        return this.list();
+    schema(): CliRouterSchema {
+        return {
+            routes: this.registry.getAll().map((route) => route.schema()),
+        };
     }
 
     match(input: string | string[]): CliRouteMatch | undefined {
